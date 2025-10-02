@@ -1,0 +1,64 @@
+<schema xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:Setup/Declaration/Schema/etc/schema.xsd">
+
+    <!-- ============================================= -->
+    <!-- BLOG POSTS TABLE -->
+    <!-- ============================================= -->
+    <table name="iuriis_blog_post" resource="default" engine="innodb" comment="Blog Posts">
+        <column xsi:type="int" name="post_id" unsigned="true" nullable="false" identity="true" comment="Post ID"/>
+        <column xsi:type="int" name="author_id" unsigned="true" nullable="false" comment="Author ID"/>
+        <column xsi:type="varchar" name="title" nullable="false" length="255" comment="Post Title"/>
+        <column xsi:type="text" name="content" nullable="true" comment="Post Content"/>
+        <column xsi:type="datetime" name="create_date" nullable="false" default="CURRENT_TIMESTAMP"
+                on_update="false" comment="Creation Date"/>
+        <column xsi:type="datetime" name="publication_date" nullable="true" default="NULL"
+                on_update="false" comment="Publication Date"/>
+        <column xsi:type="datetime" name="update_date" nullable="false" default="CURRENT_TIMESTAMP"
+                on_update="true" comment="Update Date"/>
+        <column xsi:type="smallint" name="status" nullable="false" default="1" comment="Status"/>
+        <column xsi:type="int" name="total_views" nullable="false" default="0" comment="Total Views"/>
+        <column xsi:type="int" name="total_likes" nullable="false" default="0" comment="Total Likes"/>
+        <column xsi:type="varchar" name="tags" nullable="true" length="255" comment="Tags"/>
+        <column xsi:type="varchar" name="url" nullable="false" length="255" comment="URL Key"/>
+
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="post_id"/>
+        </constraint>
+
+        <constraint xsi:type="foreign"
+                    referenceId="IURIIS_BLOG_POST_AUTHOR_ID_IURIIS_BLOG_AUTHOR_AUTHOR_ID"
+                    table="iuriis_blog_post"
+                    column="author_id"
+                    referenceTable="iuriis_blog_author"
+                    referenceColumn="author_id"
+                    onDelete="CASCADE"
+        />
+
+        <index referenceId="IURIIS_BLOG_POST_AUTHOR_ID" indexType="btree">
+            <column name="author_id"/>
+        </index>
+    </table>
+
+    <!-- ============================================= -->
+    <!-- BLOG AUTHORS TABLE -->
+    <!-- ============================================= -->
+    <table name="iuriis_blog_author" resource="default" engine="innodb" comment="Blog Authors">
+        <column xsi:type="int" name="author_id" unsigned="true" nullable="false" identity="true" comment="Author ID"/>
+        <column xsi:type="varchar" name="first_name" length="100" nullable="true" comment="First Name"/>
+        <column xsi:type="varchar" name="last_name" length="100" nullable="true" comment="Last Name"/>
+        <column xsi:type="varchar" name="nickname" length="100" nullable="true" comment="Nickname"/>
+        <column xsi:type="varchar" name="email" length="100" nullable="false" comment="Email"/>
+        <column xsi:type="varchar" name="author_role" length="50" nullable="false" comment="Author Role"/>
+        <column xsi:type="int" name="total_posts" nullable="false" default="0" comment="Total Posts"/>
+        <column xsi:type="int" name="total_posts_views" nullable="false" default="0" comment="Total Posts Views"/>
+        <column xsi:type="int" name="total_posts_likes" nullable="false" default="0" comment="Total Posts Likes"/>
+
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="author_id"/>
+        </constraint>
+
+        <constraint xsi:type="unique" referenceId="IURIIS_BLOG_AUTHOR_EMAIL">
+            <column name="email"/>
+        </constraint>
+    </table>
+</schema>

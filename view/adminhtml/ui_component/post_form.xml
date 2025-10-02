@@ -1,0 +1,151 @@
+<?xml version="1.0" ?>
+<form xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Ui:etc/ui_configuration.xsd">
+    <argument name="data" xsi:type="array">
+        <item name="js_config" xsi:type="array">
+            <item name="provider" xsi:type="string">post_form.post_form_data_source</item>
+        </item>
+        <item name="label" xsi:type="string" translate="true">General Information</item>
+        <item name="template" xsi:type="string">templates/form/collapsible</item>
+    </argument>
+    <settings>
+        <buttons>
+            <button name="save" class="IuriiS\Blog\Ui\Component\Post\Form\Button\Save"/>
+            <button name="back">
+                <url path="*/*/"/>
+                <class>back</class>
+                <label translate="true">Back</label>
+            </button>
+        </buttons>
+        <namespace>post_form</namespace>
+        <dataScope>data</dataScope>
+        <deps>
+            <dep>post_form.post_form_data_source</dep>
+        </deps>
+    </settings>
+    <dataSource name="post_form_data_source">
+        <argument name="data" xsi:type="array">
+            <item name="js_config" xsi:type="array">
+                <item name="component" xsi:type="string">Magento_Ui/js/form/provider</item>
+            </item>
+        </argument>
+        <settings>
+            <submitUrl path="iuriis_blog/post/save"/>
+        </settings>
+        <dataProvider name="post_form_data_source" class="IuriiS\Blog\Ui\DataProvider\Post\Form\PostDataProvider">
+            <settings>
+                <requestFieldName>post_id</requestFieldName>
+                <primaryFieldName>post_id</primaryFieldName>
+            </settings>
+        </dataProvider>
+    </dataSource>
+    <fieldset name="post_form">
+        <settings>
+            <label/>
+        </settings>
+        <field name="post_id" formElement="input" sortOrder="10">
+            <settings>
+                <dataScope>post_id</dataScope>
+                <dataType>text</dataType>
+                <visible>false</visible>
+                <disabled>true</disabled>
+            </settings>
+        </field>
+        <field name="author_id" formElement="input" sortOrder="20">
+            <settings>
+                <dataScope>author_id</dataScope>
+                <dataType>text</dataType>
+                <visible>false</visible>
+                <validation>
+                    <rule name="validate-number" xsi:type="boolean">true</rule>
+                    <rule name="validate-greater-than-zero" xsi:type="boolean">true</rule>
+                </validation>
+                <disabled>true</disabled>
+            </settings>
+        </field>
+        <field name="title" formElement="input" sortOrder="30">
+            <settings>
+                <dataScope>title</dataScope>
+                <dataType>text</dataType>
+                <label translate="true">Title</label>
+                <validation>
+                    <rule name="required-entry" xsi:type="boolean">true</rule>
+                    <rule name="maximum-length-250" xsi:type="boolean">true</rule>
+                </validation>
+
+            </settings>
+        </field>
+        <field name="content" formElement="textarea" sortOrder="40">
+            <settings>
+                <dataScope>content</dataScope>
+                <dataType>text</dataType>
+                <label translate="true">Content</label>
+                <validation>
+                    <rule name="required-entry" xsi:type="boolean">true</rule>
+                </validation>
+            </settings>
+        </field>
+        <field name="tags" formElement="input" sortOrder="50">
+            <settings>
+                <dataScope>tags</dataScope>
+                <dataType>text</dataType>
+                <label translate="true">Tags</label>
+            </settings>
+        </field>
+        <field name="first_name" formElement="input" sortOrder="60">
+            <settings>
+                <dataScope>first_name</dataScope>
+                <dataType>text</dataType>
+                <label translate="true">First Name</label>
+                <validation>
+                    <rule name="required-entry" xsi:type="boolean">true</rule>
+                </validation>
+            </settings>
+        </field>
+        <field name="last_name" formElement="input" sortOrder="70">
+            <settings>
+                <dataScope>last_name</dataScope>
+                <dataType>text</dataType>
+                <label translate="true">Last Name</label>
+                <validation>
+                    <rule name="required-entry" xsi:type="boolean">true</rule>
+                </validation>
+            </settings>
+        </field>
+        <field name="nickname" formElement="input" sortOrder="80">
+            <settings>
+                <dataScope>nickname</dataScope>
+                <dataType>text</dataType>
+                <label translate="true">Nickname</label>
+                <validation>
+                    <rule name="required-entry" xsi:type="boolean">true</rule>
+                </validation>
+            </settings>
+        </field>
+        <field name="email" formElement="input" sortOrder="90">
+            <settings>
+                <dataScope>email</dataScope>
+                <dataType>text</dataType>
+                <label translate="true">Author Email</label>
+                <disabled>true</disabled>
+            </settings>
+        </field>
+        <field name="status" formElement="select" sortOrder="100">
+            <settings>
+                <dataScope>status</dataScope>
+                <dataType>number</dataType>
+                <label translate="true">Status</label>
+                <validation>
+                    <rule name="required-entry" xsi:type="boolean">true</rule>
+                </validation>
+            </settings>
+            <formElements>
+                <select>
+                    <settings>
+                        <options class="IuriiS\Blog\Ui\Component\Post\Source\Status"/>
+                    </settings>
+                </select>
+            </formElements>
+        </field>
+    </fieldset>
+</form>

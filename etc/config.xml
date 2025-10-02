@@ -1,0 +1,13 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Store:etc/config.xsd">
+    <default>
+        <blog_settings>
+            <view>
+                <link_title>Blog</link_title>
+                <link_url_path>blog</link_url_path>
+                <link_show_place>catalog,footer</link_show_place>
+            </view>
+        </blog_settings>
+    </default>
+</config>

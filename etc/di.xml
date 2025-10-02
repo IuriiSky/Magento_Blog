@@ -1,0 +1,32 @@
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <type name="Magento\Framework\View\Element\UiComponent\DataProvider\CollectionFactory">
+        <arguments>
+            <argument name="collections" xsi:type="array">
+                <item name="posts_listing_data_source" xsi:type="string">
+                    IuriiS\Blog\Model\ResourceModel\Posts\Grid\Collection
+                </item>
+                <item name="post_form_data_source" xsi:type="string">
+                    IuriiS\Blog\Model\ResourceModel\Posts\Grid\Collection
+                </item>
+            </argument>
+        </arguments>
+    </type>
+    <virtualType name="IuriiS\Blog\Model\ResourceModel\Posts\Grid\Collection"
+                type="Magento\Framework\View\Element\UiComponent\DataProvider\SearchResult">
+        <arguments>
+            <argument name="mainTable" xsi:type="string">iuriis_blog_post</argument>
+            <argument name="resourceModel" xsi:type="string">IuriiS\Blog\Model\ResourceModel\Post</argument>
+        </arguments>
+    </virtualType>
+    <preference for="IuriiS\Blog\Api\AuthorRepositoryInterface" type="IuriiS\Blog\Model\Api\AuthorRepository"/>
+    <preference for="IuriiS\Blog\Api\Data\AuthorInterface" type="IuriiS\Blog\Model\Author"/>
+    <preference for="IuriiS\Blog\Api\Data\AuthorSearchResultInterface"
+                type="IuriiS\Blog\Model\Api\Data\AuthorSearchResult"
+    />
+    <preference for="IuriiS\Blog\Api\PostRepositoryInterface" type="IuriiS\Blog\Model\Api\PostRepository"/>
+    <preference for="IuriiS\Blog\Api\Data\PostInterface" type="IuriiS\Blog\Model\Post"/>
+    <preference for="IuriiS\Blog\Api\Data\PostSearchResultInterface"
+                type="IuriiS\Blog\Model\Api\Data\PostSearchResult"
+    />
+</config>

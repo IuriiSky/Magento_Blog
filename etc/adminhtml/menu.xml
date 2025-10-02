@@ -1,0 +1,35 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Backend:etc/menu.xsd">
+    <menu>
+        <add id="IuriiS_Blog::blog"
+             dependsOnModule="IuriiS_Blog"
+             module="IuriiS_Blog"
+             resource="IuriiS_Blog::blog"
+             sortOrder="900"
+             title="IS Blog"
+             translate="title"
+        />
+        <add id="IuriiS_Blog::blog_posts_listing"
+             action="iuriis_blog/post/index"
+             dependsOnConfig="blog_settings/general/enable_blog"
+             dependsOnModule="IuriiS_Blog"
+             module="IuriiS_Blog"
+             parent="IuriiS_Blog::blog"
+             resource="IuriiS_Blog::blog_posts_listing"
+             sortOrder="910"
+             title="Posts List"
+             translate="title"
+        />
+        <add id="IuriiS_Blog::blog_configuration"
+             action="adminhtml/system_config/edit/section/blog_settings"
+             dependsOnModule="IuriiS_Blog"
+             module="IuriiS_Blog"
+             parent="IuriiS_Blog::blog"
+             resource="IuriiS_Blog::blog_configuration"
+             sortOrder="920"
+             title="Configuration"
+             translate="title"
+        />
+    </menu>
+</config>

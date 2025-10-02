@@ -1,0 +1,8 @@
+<div class="data-grid-cell-content" text="$col.getLabel($row())"
+     css="
+         'status-deactivated': $row().status == 0,
+         'status-pending': $row().status == 1,
+         'status-approved': $row().status == 2,
+         'status-declined': $row().status == 3
+     ">
+</div>

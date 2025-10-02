@@ -1,0 +1,21 @@
+.data-grid tr td div {
+    &.status-approved {
+        color: lighten(@color-dark-green1, 10%);
+        font-weight: bolder;
+    }
+
+    &.status-declined {
+        color: lighten(@color-red11, 10%);
+        font-weight: bolder;
+    }
+
+    &.status-pending {
+        color: lighten(@color-blue3, 10%);
+        font-weight: bolder;
+    }
+
+    &.status-deactivated {
+        color: @color-gray20;
+        font-weight: bolder;
+    }
+}

@@ -1,0 +1,42 @@
+{
+    "iuriis_blog_post": {
+        "column": {
+            "post_id": true,
+            "author_id": true,
+            "title": true,
+            "content": true,
+            "create_date": true,
+            "publication_date": true,
+            "update_date": true,
+            "status": true,
+            "total_views": true,
+            "total_likes": true,
+            "tags": true,
+            "url": true
+        },
+        "index": {
+            "IURIIS_BLOG_POST_AUTHOR_ID": true
+        },
+        "constraint": {
+            "PRIMARY": true,
+            "IURIIS_BLOG_POST_AUTHOR_ID_IURIIS_BLOG_AUTHOR_AUTHOR_ID": true
+        }
+    },
+    "iuriis_blog_author": {
+        "column": {
+            "author_id": true,
+            "first_name": true,
+            "last_name": true,
+            "nickname": true,
+            "email": true,
+            "author_role": true,
+            "total_posts": true,
+            "total_posts_views": true,
+            "total_posts_likes": true
+        },
+        "constraint": {
+            "PRIMARY": true,
+            "IURIIS_BLOG_AUTHOR_EMAIL": true
+        }
+    }
+}

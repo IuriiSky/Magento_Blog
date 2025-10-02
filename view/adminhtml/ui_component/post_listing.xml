@@ -1,0 +1,204 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<listing xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Ui:etc/ui_configuration.xsd"
+>
+    <argument name="data" xsi:type="array">
+        <item name="js_config" xsi:type="array">
+            <item name="provider" xsi:type="string">post_listing.posts_listing_data_source</item>
+        </item>
+    </argument>
+    <settings>
+        <spinner>post_columns</spinner>
+        <deps>
+            <dep>post_listing.posts_listing_data_source</dep>
+        </deps>
+        <buttons>
+            <button name="add">
+                <url path="*/*/newPost"/>
+                <class>primary</class>
+                <label translate="true">Add New Post</label>
+            </button>
+        </buttons>
+    </settings>
+    <dataSource name="posts_listing_data_source" component="Magento_Ui/js/grid/provider">
+        <settings>
+            <storageConfig>
+                <param name="indexField" xsi:type="string">post_id</param>
+            </storageConfig>
+            <updateUrl path="mui/index/render"/>
+        </settings>
+        <aclResource>IuriiS_Blog::blog_posts_listing</aclResource>
+        <dataProvider class="IuriiS\Blog\Ui\DataProvider\Post\Listing\PostDataProvider"
+                      name="posts_listing_data_source">
+            <settings>
+                <requestFieldName>post_id</requestFieldName>
+                <primaryFieldName>post_id</primaryFieldName>
+            </settings>
+        </dataProvider>
+    </dataSource>
+    <listingToolbar name="listing_top">
+        <settings>
+            <sticky>true</sticky>
+        </settings>
+        <bookmark name="bookmarks"/>
+        <columnsControls name="columns_controls"/>
+        <filterSearch name="fulltext"/>
+        <filters name="listing_filters"/>
+        <exportButton name="export_button"/>
+        <paging name="listing_paging"/>
+        <massaction class="IuriiS\Blog\Ui\Component\Post\Listing\MassAction"
+                    component="Magento_Ui/js/grid/tree-massactions"
+                    name="listing_massaction"
+        >
+            <action name="status">
+                <settings>
+                    <type>edit</type>
+                    <label translate="true">Change status</label>
+                    <actions>
+                        <action name="0">
+                            <type>deactivate</type>
+                            <label translate="true">Deactivate</label>
+                            <url path="iuriis_blog/post/massChangeStatus">
+                                <param name="status">0</param>
+                            </url>
+                        </action>
+                        <action name="1">
+                            <type>pending</type>
+                            <label translate="true">Pending</label>
+                            <url path="iuriis_blog/post/massChangeStatus">
+                                <param name="status">1</param>
+                            </url>
+                        </action>
+                        <action name="2">
+                            <type>approve</type>
+                            <label translate="true">Approved</label>
+                            <url path="iuriis_blog/post/massChangeStatus">
+                                <param name="status">2</param>
+                            </url>
+                        </action>
+                        <action name="3">
+                            <type>decline</type>
+                            <label translate="true">Declined</label>
+                            <url path="iuriis_blog/post/massChangeStatus">
+                                <param name="status">3</param>
+                            </url>
+                        </action>
+                    </actions>
+                </settings>
+            </action>
+        </massaction>
+    </listingToolbar>
+    <columns name="post_columns" class="IuriiS\Blog\Ui\Component\Post\Listing\Columns">
+        <settings>
+            <editorConfig>
+                <param name="enabled" xsi:type="boolean">true</param>
+                <param name="clientConfig" xsi:type="array">
+                    <item name="saveUrl" xsi:type="url" path="*/*/inlineEdit"/>
+                    <item name="validateBeforeSave" xsi:type="boolean">false</item>
+                </param>
+                <param name="indexField" xsi:type="string">post_id</param>
+                <param name="selectProvider" xsi:type="string">post_listing.post_listing.post_columns.ids</param>
+            </editorConfig>
+            <childDefaults>
+                <param name="fieldAction" xsi:type="array">
+                    <item name="provider" xsi:type="string">post_listing.post_listing.post_columns_editor</item>
+                    <item name="target" xsi:type="string">startEdit</item>
+                    <item name="params" xsi:type="array">
+                        <item name="0" xsi:type="string">${ $.$data.rowIndex }</item>
+                        <item name="1" xsi:type="boolean">true</item>
+                    </item>
+                </param>
+            </childDefaults>
+        </settings>
+        <actionsColumn name="actions" class="IuriiS\Blog\Ui\Component\Post\Listing\Column\BlockActions">
+            <settings>
+                <indexField>post_id</indexField>
+            </settings>
+        </actionsColumn>
+        <selectionsColumn name="ids" sortOrder="0">
+            <settings>
+                <indexField>post_id</indexField>
+            </settings>
+        </selectionsColumn>
+        <column name="post_id" sortOrder="10">
+            <settings>
+                <filter>textRange</filter>
+                <sorting>asc</sorting>
+                <label translate="true">Post ID</label>
+            </settings>
+        </column>
+        <column name="title" sortOrder="20">
+            <settings>
+                <label translate="true">Title</label>
+            </settings>
+        </column>
+        <column name="content" sortOrder="30">
+            <settings>
+                <label translate="true">Content</label>
+            </settings>
+        </column>
+        <column name="create_date" class="Magento\Ui\Component\Listing\Columns\Date"
+                component="Magento_Ui/js/grid/columns/date" sortOrder="40">
+            <settings>
+                <filter>dateRange</filter>
+                <dataType>date</dataType>
+                <label translate="true">Create date</label>
+                <sorting>desc</sorting>
+            </settings>
+        </column>
+        <column name="publication_date" class="Magento\Ui\Component\Listing\Columns\Date"
+                component="Magento_Ui/js/grid/columns/date" sortOrder="50">
+            <settings>
+                <filter>dateRange</filter>
+                <dataType>date</dataType>
+                <label translate="true">Publication date</label>
+                <sorting>desc</sorting>
+            </settings>
+        </column>
+        <column name="update_date" class="Magento\Ui\Component\Listing\Columns\Date"
+                component="Magento_Ui/js/grid/columns/date" sortOrder="60">
+            <settings>
+                <filter>dateRange</filter>
+                <dataType>date</dataType>
+                <label translate="true">Update date</label>
+                <sorting>desc</sorting>
+            </settings>
+        </column>
+        <column name="total_views" sortOrder="70">
+            <settings>
+                <filter>text</filter>
+                <sorting>asc</sorting>
+                <label translate="true">Views</label>
+            </settings>
+        </column>
+        <column name="total_likes" sortOrder="80">
+            <settings>
+                <filter>text</filter>
+                <sorting>asc</sorting>
+                <label translate="true">Likes</label>
+            </settings>
+        </column>
+        <column name="url" component="Magento_Ui/js/grid/columns/link" sortOrder="90">
+            <argument name="data" xsi:type="array">
+                <item name="config" xsi:type="array">
+                    <item name="link" xsi:type="string">Url</item>
+                </item>
+            </argument>
+            <settings>
+                <label translate="true">url</label>
+            </settings>
+        </column>
+        <column name="status" component="Magento_Ui/js/grid/columns/select" sortOrder="100">
+            <settings>
+                <label translate="true">Status</label>
+                <filter>select</filter>
+                <dataType>select</dataType>
+                <editor>
+                    <editorType>select</editorType>
+                </editor>
+                <options class="IuriiS\Blog\Ui\Component\Post\Source\Status"/>
+                <bodyTmpl>IuriiS_Blog/ui/grid/cells/text</bodyTmpl>
+            </settings>
+        </column>
+    </columns>
+</listing>

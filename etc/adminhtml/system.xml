@@ -1,0 +1,62 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_file.xsd">
+    <system>
+        <tab id="iuriis_blog" translate="label" sortOrder="999">
+            <label>IS Blog</label>
+        </tab>
+        <section id="blog_settings" translate="label" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>BLOG</label>
+            <tab>iuriis_blog</tab>
+            <resource>IuriiS_Blog::blog_configuration</resource>
+            <group id="general" translate="label" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>General</label>
+                <field id="enable_blog" translate="label" type="select"
+                       sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Enable Blog</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+            </group>
+
+            <group id="view" translate="label" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>View</label>
+                <field id="link_title" translate="label" type="text" sortOrder="10"
+                       showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Blog Title</label>
+                    <depends>
+                        <field id="enable_blog">1</field>
+                    </depends>
+                    <backend_model>IuriiS\Blog\Model\System\Config\Backend\UpdateCmsPage</backend_model>
+                </field>
+                <field id="link_url_path" translate="label" type="text" sortOrder="20"
+                       showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Link Url Path</label>
+                    <depends>
+                        <field id="enable_blog">1</field>
+                    </depends>
+                    <backend_model>IuriiS\Blog\Model\System\Config\Backend\UpdateCmsPage</backend_model>
+                </field>
+                <field id="link_show_place" translate="label" type="multiselect" sortOrder="30"
+                       showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Link Show Place</label>
+                    <source_model>IuriiS\Blog\Model\System\Config\Source\LinkShowPlace</source_model>
+                    <depends>
+                        <field id="enable_blog">1</field>
+                    </depends>
+                </field>
+                <field id="page_id" translate="label" type="text" sortOrder="40"
+                       showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Page ID</label>
+                    <depends>
+                        <field id="enable_blog">1</field>
+                    </depends>
+                    <validate>validate-number</validate>
+                </field>
+            </group>
+
+            <group id="facebook" translate="label" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>Facebook</label>
+            </group>
+        </section>
+    </system>
+</config>
