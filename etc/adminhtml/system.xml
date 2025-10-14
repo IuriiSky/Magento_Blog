@@ -21,7 +21,7 @@
             <group id="view" translate="label" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1">
                 <label>View</label>
                 <field id="link_title" translate="label" type="text" sortOrder="10"
-                       showInDefault="1" showInWebsite="1" showInStore="1">
+                       showInDefault="1" showInWebsite="0" showInStore="1">
                     <label>Blog Title</label>
                     <depends>
                         <field id="enable_blog">1</field>
@@ -29,7 +29,7 @@
                     <backend_model>IuriiS\Blog\Model\System\Config\Backend\UpdateCmsPage</backend_model>
                 </field>
                 <field id="link_url_path" translate="label" type="text" sortOrder="20"
-                       showInDefault="1" showInWebsite="1" showInStore="1">
+                       showInDefault="1" showInWebsite="0" showInStore="1">
                     <label>Link Url Path</label>
                     <depends>
                         <field id="enable_blog">1</field>
@@ -37,7 +37,7 @@
                     <backend_model>IuriiS\Blog\Model\System\Config\Backend\UpdateCmsPage</backend_model>
                 </field>
                 <field id="link_show_place" translate="label" type="multiselect" sortOrder="30"
-                       showInDefault="1" showInWebsite="1" showInStore="1">
+                       showInDefault="1" showInWebsite="0" showInStore="1">
                     <label>Link Show Place</label>
                     <source_model>IuriiS\Blog\Model\System\Config\Source\LinkShowPlace</source_model>
                     <depends>
@@ -45,7 +45,7 @@
                     </depends>
                 </field>
                 <field id="page_id" translate="label" type="text" sortOrder="40"
-                       showInDefault="1" showInWebsite="1" showInStore="1">
+                       showInDefault="1" showInWebsite="0" showInStore="1">
                     <label>Page ID</label>
                     <depends>
                         <field id="enable_blog">1</field>

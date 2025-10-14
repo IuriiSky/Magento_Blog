@@ -3,6 +3,9 @@
         xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Store:etc/config.xsd">
     <default>
         <blog_settings>
+            <general>
+                <enable_blog>1</enable_blog>
+            </general>
             <view>
                 <link_title>Blog</link_title>
                 <link_url_path>blog</link_url_path>

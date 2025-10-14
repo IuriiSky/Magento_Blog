@@ -96,4 +96,3 @@ class CreateBlogCmsPage implements \Magento\Framework\Setup\Patch\DataPatchInter
         return [];
     }
 }
-

@@ -23,6 +23,7 @@
         />
         <add id="IuriiS_Blog::blog_configuration"
              action="adminhtml/system_config/edit/section/blog_settings"
+             dependsOnConfig="blog_settings/general/enable_blog"
              dependsOnModule="IuriiS_Blog"
              module="IuriiS_Blog"
              parent="IuriiS_Blog::blog"

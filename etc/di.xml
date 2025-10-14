@@ -13,12 +13,17 @@
         </arguments>
     </type>
     <virtualType name="IuriiS\Blog\Model\ResourceModel\Posts\Grid\Collection"
-                type="Magento\Framework\View\Element\UiComponent\DataProvider\SearchResult">
+                 type="Magento\Framework\View\Element\UiComponent\DataProvider\SearchResult">
         <arguments>
             <argument name="mainTable" xsi:type="string">iuriis_blog_post</argument>
             <argument name="resourceModel" xsi:type="string">IuriiS\Blog\Model\ResourceModel\Post</argument>
         </arguments>
     </virtualType>
+
+    <type name="Magento\Cms\Model\PageRepository">
+        <plugin name="iuriis_blog_cms_page_save_plugin" type="IuriiS\Blog\Plugin\Cms\PageRepositoryPlugin"/>
+    </type>
+
     <preference for="IuriiS\Blog\Api\AuthorRepositoryInterface" type="IuriiS\Blog\Model\Api\AuthorRepository"/>
     <preference for="IuriiS\Blog\Api\Data\AuthorInterface" type="IuriiS\Blog\Model\Author"/>
     <preference for="IuriiS\Blog\Api\Data\AuthorSearchResultInterface"

@@ -43,7 +43,8 @@ class UpdateCmsPage extends \Magento\Framework\App\Config\Value
             $configPath = $this->getPath();
             $pageIdentifier = $this->_config->getValue(
                 \IuriiS\Blog\Helper\Configs::CONFIG_BLOG_SETTINGS_VIEW_PAGE_ID,
-                \Magento\Store\Model\ScopeInterface::SCOPE_STORE
+                \Magento\Store\Model\ScopeInterface::SCOPE_STORE,
+                $this->getScopeId()
             );
 
             try {
